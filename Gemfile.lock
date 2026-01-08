@@ -159,6 +159,7 @@ PLATFORMS
   x86_64-linux-musl
 
 DEPENDENCIES
+  http_parser.rb (= 0.8.1)
   jekyll
   jekyll-feed
   jekyll-seo-tag

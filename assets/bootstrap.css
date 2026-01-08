@@ -12060,5 +12060,16 @@ textarea.form-control-lg {
     display: none !important;
   }
 }
+#nav-menu {
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+  transition: 0.2s ease;
+}
 
+#nav-toggle:checked ~ #nav-menu {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
 /*# sourceMappingURL=bootstrap.css.map */

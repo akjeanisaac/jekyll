@@ -1,3 +1,42 @@
-<div class="container d-flex flex-wrap justify-content-center py-3 mb-4 border-bottom">
+<footer class="border-top border-bottom container py-4 mb-4">
 
-</div>
+  <data class="u-url" href="{{ "/assets/bootstrap.css" | relative_url }}"></data>
+
+  <!-- Titre du site -->
+  <h2 class="mb-2 text-center">
+    {{ site.title | escape }}
+  </h2>
+
+  <!-- Auteur ou titre -->
+  <p class="mb-2 text-center fw-semibold fs-5 text-muted">
+    {{ site.author | default: site.title | escape }}
+  </p>
+
+  <!-- Description -->
+  <p class="text-center mb-4">
+    {{ site.description | escape }}
+  </p>
+
+  <!-- Infos & email -->
+  <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center">
+
+    <div class="mb-3 mb-sm-0">
+      {%- if site.email -%}
+        <ul class="list-unstyled mb-0">
+          <li>
+            <a class="u-email text-decoration-none" href="mailto:{{ site.email }}">
+              {{ site.email }}
+            </a>
+          </li>
+        </ul>
+      {%- endif -%}
+    </div>
+
+    <!-- Réseaux sociaux -->
+    <div class="nav">
+      {%- include social.html -%}
+    </div>
+
+  </div>
+
+</footer>
