@@ -11,11 +11,12 @@
   {%- assign page_paths = site.header_pages | default: default_paths -%}
 
   {%- if page_paths -%}
+  
   <!-- Menu-->
     <nav class="navbar navbar-expand-lg">
       <div class="container-fluid">
         <button
-          class="navbar-toggler"
+          class="navbar-toggler "
           type="button"
           data-bs-toggle="collapse"
           data-bs-target="#navbarScroll"
@@ -25,13 +26,16 @@
         >
           <span class="navbar-toggler-icon"></span>
         </button>
-          <!-- Onglet-->
+          
+        <!-- Onglet-->
         <div class="collapse navbar-collapse" id="navbarScroll">
           <ul class="navbar-nav me-auto my-2 my-lg-0 navbar-nav-scroll" style="--bs-scroll-height: 100px">
+            
             <!-- Home -->
             <li class="nav-item">
               <a class="nav-link active" aria-current="page" href="{{ '/' | relative_url }}">Home</a>
             </li>
+            
             <!-- about -->
             {%- for path in page_paths -%}
               {%- assign my_page = site.pages | where: "path", path | first -%}
@@ -41,6 +45,7 @@
                   </li>
                 {%- endif -%}
             {%- endfor -%}
+            
             <!-- 1 -->
             <li class="nav-item dropdown">
 
@@ -58,6 +63,7 @@
                 {%- endfor -%}
               </ul>
             </li>
+            
             <!-- 2 -->
             <li class="nav-item dropdown">
               <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Partie 2</a>
@@ -73,6 +79,7 @@
                 {%- endfor -%}
               </ul>
             </li>
+            
             <!-- 3 -->
             <li class="nav-item dropdown">
               <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Partie 3</a>
@@ -90,6 +97,7 @@
                 {%- endfor -%}
               </ul>
             </li>
+            
             <!-- 4 -->
             <li class="nav-item dropdown">
               <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Partie 4</a>
