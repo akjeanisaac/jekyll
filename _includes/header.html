@@ -1,5 +1,4 @@
 <header class="container d-flex align-items-center py-3 mb-4 border-bottom" role="banner">
-
   <!-- Titre -->
   <a class="me-auto text-decoration-none link-body-emphasis"
      href="{{ '/' | relative_url }}">
@@ -12,38 +11,122 @@
   {%- assign page_paths = site.header_pages | default: default_paths -%}
 
   {%- if page_paths -%}
-
-  <div class="position-relative">
-
-    <!-- Checkbox (contrôle) -->
-    <input type="checkbox" id="nav-toggle" class="visually-hidden">
-
-    <!-- Bouton hamburger -->
-    <label for="nav-toggle"
-           class="nav-link px-2"
-           role="button"
-           aria-label="Menu">
-      ☰
-    </label>
-
-    <!-- Menu déroulant -->
-    <nav id="nav-menu"
-         class="position-absolute end-0 mt-2 bg-white border rounded shadow">
-      <ul class="list-unstyled mb-0">
-        {%- for path in page_paths -%}
-          {%- assign my_page = site.pages | where: "path", path | first -%}
-          {%- if my_page.title -%}
-            <li>
-              <a class="dropdown-item"
-                 href="{{ my_page.url | relative_url }}">
-                {{ my_page.title | escape }}
-              </a>
+  <!-- Menu-->
+    <nav class="navbar navbar-expand-lg">
+      <div class="container-fluid">
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarScroll"
+          aria-controls="navbarScroll"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+          <!-- Onglet-->
+        <div class="collapse navbar-collapse" id="navbarScroll">
+          <ul class="navbar-nav me-auto my-2 my-lg-0 navbar-nav-scroll" style="--bs-scroll-height: 100px">
+            <!-- Menu -->
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="{{ '/' | relative_url }}">Home</a>
             </li>
-          {%- endif -%}
-        {%- endfor -%}
-      </ul>
-    </nav>
+            <!-- about -->
+            {%- for path in page_paths -%}
+              {%- assign my_page = site.pages | where: "path", path | first -%}
+                {%- if my_page.title -%}
+                  <li class="nav-item">
+                      <a class="nav-link" href="{{ my_page.url | relative_url }}">{{ my_page.title | escape }}</a>
+                  </li>
+                {%- endif -%}
+            {%- endfor -%}
+            <!-- 1 -->
+            <li class="nav-item dropdown">
 
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Partie 1</a>
+
+              <ul class="dropdown-menu">
+                {%- for path in page_paths -%}
+                {%- assign my_page = site.pages | where: "path", path | first -%}
+                  {%- if my_page.title -%}
+                <li><a class="dropdown-item" href="">EZFEZFZEF</a></li>
+                <li><a class="dropdown-item" href="#">Another action</a></li>
+                <li><hr class="dropdown-divider" /></li>
+                <li><a class="dropdown-item" href="#">Something else here</a></li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            </li>
+            <!-- 2 -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Partie 2</a>
+              <ul class="dropdown-menu">
+                {%- for path in page_paths -%}
+                {%- assign my_page = site.pages | where: "path", path | first -%}
+                  {%- if my_page.title -%}
+                    <li><a class="dropdown-item" href="#"></a></li>
+                    <li><a class="dropdown-item" href="#">Another action</a></li>
+                    <li><hr class="dropdown-divider" /></li>
+                    <li><a class="dropdown-item" href="#">Something else here</a></li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            </li>
+            <!-- 3 -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Partie 3</a>
+              <ul class="dropdown-menu">
+                {%- for path in page_paths -%}
+                {%- assign my_page = site.pages | where: "path", path | first -%}
+                  {%- if my_page.title -%}
+                    <li><a class="dropdown-item" href="#"></a></li>
+                    <li><a class="dropdown-item" href="#">Another action</a></li>
+                    <li><hr class="dropdown-divider" /></li>
+                    <li>
+                      <a class="dropdown-item" href="#">Something else here</a>
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            </li>
+            <!-- 4 -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Partie 4</a>
+              <ul class="dropdown-menu">
+                {%- for path in page_paths -%}
+                {%- assign my_page = site.pages | where: "path", path | first -%}
+                  {%- if my_page.title -%}
+                    <li><a class="dropdown-item" href="#"></a></li>
+                    <li><a class="dropdown-item" href="#">Another action</a></li>
+                    <li><hr class="dropdown-divider" /></li>
+                    <li>
+                      <a class="dropdown-item" href="#">Something else here</a>
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            </li>
+            <!-- 5 -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Partie 5</a>
+              <ul class="dropdown-menu">
+                {%- for path in page_paths -%}
+                {%- assign my_page = site.pages | where: "path", path | first -%}
+                  {%- if my_page.title -%}
+                    <li><a class="dropdown-item" href="#"></a></li>
+                    <li><a class="dropdown-item" href="#">Another action</a></li>
+                    <li><hr class="dropdown-divider" /></li>
+                    <li>
+                      <a class="dropdown-item" href="#">Something else here</a>
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            </li>
+        </div>
+      </div>
+    </nav>
   </div>
   {%- endif -%}
 </header>
